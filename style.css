@@ -710,7 +710,7 @@ h2 {
 .achievements-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr); /* Forces exactly 2 equal columns */
-  gap: 35px; /* Clean spacing between cards */
+  gap: 40px; /* Clean spacing between cards */
   width: 100%;
 }
 
@@ -718,7 +718,7 @@ h2 {
 /* 1. Reduce the internal padding of the card */
 .achievement-card {
   background: var(--bg-secondary);
-  padding: 20px 25px; /* CHANGED: Reduced from 32px. (20px top/bottom, 25px sides) */
+  padding: 32px 35px; /* CHANGED: Reduced from 32px. (20px top/bottom, 25px sides) */
   border-radius: 18px;
   border: 1px solid var(--border-color);
   text-align: left;
@@ -727,30 +727,55 @@ h2 {
   flex-direction: column;
 }
 
-/* 2. Tighten the space under the title */
+.achievement-card {
+  border: 1px solid rgba(59, 42, 10, 0.1); /* A very light, transparent brown border */
+}
+/* --- Internal Card Typography & Spacing --- */
+
 .achievement-card h3 {
-  font-size: 1.3em; /* Slightly smaller to fit the compact card */
-  margin-bottom: 4px; /* CHANGED: Reduced from 8px */
-  color: var(--text-black);
-  margin-top: 0; /* Ensures no extra space at the top */
+  font-size: 1.25rem; /* ~20px. Strong, clear, but not overpowering. */
+  font-weight: 600;
+  color: #1a1a1a; /* Very dark grey, softer than pure black */
+  margin-top: 0;
+  margin-bottom: 6px; /* TIGHT GAP: Links the title directly to the date/role */
+  line-height: 1.3;
 }
 
-/* 3. Tighten the space under the date/meta info */
 .achievement-meta {
-  font-size: 0.9em;
+  font-size: 0.9rem; /* ~14px. Smaller to establish visual hierarchy. */
   font-weight: 500;
-  color: var(--text-light);
-  margin-bottom: 10px; /* CHANGED: Reduced from 15px */
+  color: #666; /* Subdued color so it doesn't compete with the title */
+  margin-bottom: 16px; /* WIDER GAP: Creates a clear break before the description starts */
+  letter-spacing: 0.3px; /* Adds a tiny bit of premium elegance */
 }
 
-/* 4. Slightly tighten the line height of the description */
 .achievement-desc {
-  font-size: 0.95em;
-  color: var(--text-medium);
-  line-height: 1.5; /* CHANGED: Reduced from 1.6 */
-  margin-bottom: 0; /* Removes any default bottom margin from the paragraph */
+  font-size: 1rem; /* ~16px. Standard, highly readable body size. */
+  color: #4a4a4a; /* Medium-dark grey for optimal reading contrast */
+  line-height: 1.6; /* Excellent breathing room between lines of text */
+  margin-bottom: 0; /* Prevents awkward extra space at the very bottom of the card */
 }
 
+/* --- Achievements Show More Logic --- */
+
+/* 1. Hide the extra cards by default */
+.hidden-achievement {
+  display: none !important;
+}
+
+/* 2. Show them when the grid expands */
+.achievements-grid.expanded .hidden-achievement {
+  display: flex !important; /* Keeps your internal card layout intact */
+  animation: fadeInTab 0.5s ease-in forwards;
+}
+
+/* 3. Center the button across both columns */
+.button-wrapper-achievements {
+  grid-column: 1 / -1; /* Forces it to span both columns */
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
 .achievement-card:hover,
 .achievement-card:focus-within {
   transform: translateY(-8px);
