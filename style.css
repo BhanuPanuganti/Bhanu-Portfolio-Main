@@ -16,6 +16,7 @@
   --border-color: #eee;
 }
 
+
 /* General Styles */
 html {
   scroll-behavior: smooth;
@@ -83,13 +84,13 @@ nav a:focus {
 }
 
 
-/* Hero Section */
+/* --- Hero Section & Layout --- */
 .hero {
   display: flex;
-  flex-direction: row;
+  flex-direction: row-reverse; /* Puts image on the right, text on the left */
   justify-content: center;
   align-items: center;
-  gap: 50px;
+  gap: 80px;
   min-height: 100vh;
   padding: 80px 10% 0;
   background: var(--bg-primary);
@@ -100,55 +101,195 @@ nav a:focus {
   max-width: 650px;
 }
 
-.profile-pic {
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  border: 4px solid var(--text-black);
-  object-fit: cover;
+/* --- Minimalist Image Wrapper --- */
+.hero-image-wrapper {
+  position: relative;
+  width: 340px; /* Slightly larger to command the space */
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex-shrink: 0;
 }
 
+/* Premium Rounded Box Profile Picture */
+.profile-pic {
+  width: 300px;
+  height: 300px;
+  
+  /* CHANGED: This creates the smooth Apple-style squircle */
+  border-radius: 32px; 
+  
+  border: 4px solid #f3ecdf; 
+  box-shadow: 0 20px 40px rgba(59, 42, 10, 0.12); 
+  object-fit: cover;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-pic:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(59, 42, 10, 0.18); 
+}
+/* --- Premium Glassmorphism Badges --- */
+.floating-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  /* The Glass Effect */
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  
+  /* Shape and Space */
+  border-radius: 30px;
+  padding: 8px 18px;
+  box-shadow: 0 8px 32px 0 rgba(59, 42, 10, 0.08); /* Subtle brown-tinted shadow */
+  z-index: 3;
+  
+  /* Typography */
+  color: #3b2a0a;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Size down the logos to fit the sleek badge */
+.floating-icon img {
+  width: 22px; 
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Adjust Positioning so they don't overlap awkwardly */
+.icon-1 { top: 10%; left: -40px; animation-delay: 0s; }
+.icon-2 { bottom: 15%; right: -50px; animation-delay: 2s; }
+.icon-3 { top: 25%; right: -30px; animation-delay: 4s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Specific Icon Positioning & Delays */
+.icon-1 { top: 5%; left: -10px; animation-delay: 0s; }
+.icon-2 { bottom: 15%; right: -15px; animation-delay: 2s; }
+.icon-3 { top: 25%; right: -25px; animation-delay: 4s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* --- Typography & Typing Effect --- */
 .hero h2 {
-  font-size: 3.2em;
+  font-size: 2.8em;
+  line-height: 1.3;
+  margin-bottom: 15px;
+  color: var(--text-black);
+  min-height: 2.6em; /* Locks the height in place */
+}
+
+/* The gradient text being typed */
+.typed-text {
+  background: linear-gradient(90deg, #3b2a0a, #9c7331);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* The blinking cursor */
+.cursor {
+  display: inline-block;
+  width: 3px;
+  background-color: var(--text-black);
+  margin-left: 2px;
+  animation: blink 1s infinite;
+}
+.cursor.typing {
+  animation: none; /* Stops blinking while actively typing */
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .subtitle {
-  font-size: 1.5em;
+  font-size: 1.4em;
   margin-top: 10px;
   color: var(--text-light);
+  font-weight: 600;
 }
 
 .summary {
-  max-width: 700px;
-  margin: 25px 0;
+  margin: 25px 0 35px 0;
   font-size: 17px;
   color: var(--text-medium);
   line-height: 1.7;
 }
 
+/* --- Premium Buttons --- */
+.btn-group {
+  display: flex;
+  gap: 20px;
+}
+
 .cta-btn {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 25px;
+  padding: 12px 28px;
   border-radius: 30px;
-  background: var(--text-black);
-  color: var(--text-white);
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 16px;
   text-decoration: none;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: all 0.3s ease;
+  position: relative;
 }
 
-.cta-btn:hover,
-.cta-btn:focus {
+/* Primary Button: Gradient Glow */
+.primary-glow {
+  background: linear-gradient(135deg, #3b2a0a, #6a4f21);
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 20px rgba(59, 42, 10, 0.25);
+}
+
+.primary-glow:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 25px rgba(59, 42, 10, 0.45);
+  color: #fff;
 }
 
-#resumebutton {
-  margin-left: 30px;
+/* Secondary Button: Clean Outline */
+.secondary-outline {
+  background: transparent;
+  color: var(--text-black);
+  border: 2px solid var(--text-black);
 }
 
+.secondary-outline:hover {
+  background: var(--text-black);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding-top: 120px;
+  }
+  .btn-group {
+    justify-content: center;
+  }
+}
 /* Sections */
 section {
   padding: 120px 15%;
@@ -229,43 +370,61 @@ h2 {
   margin: 0;
 }
 
-/* Skills Section */
-.dashboards-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  justify-content: center;
+/* --- Global Skills Section --- */
+#skills {
+  padding: 4rem 2rem;
+  /* Adjust this color if you are using a light theme */
+  color: var(--text-black, #333); 
 }
 
+#skills h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+/* --- Vertical Container Structure --- */
+.dashboards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+  width: 100%;
+}
+
+/* --- Dashboard Cards --- */
 .skills-dashboard {
-  flex: 1 1 300px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 850px; 
+  background: var(--bg-secondary, #f8f9fa);
+  border: 1px solid var(--border-color, #e0e0e0);
   border-radius: 15px;
-  padding: 25px 20px;
-  box-shadow: 0 4px 15px var(--shadow-light);
+  padding: 30px;
+  box-shadow: 0 4px 15px var(--shadow-light, rgba(0,0,0,0.05));
   transition: transform 0.3s, box-shadow 0.3s;
-  min-width: 280px;
 }
 
 .skills-dashboard:hover,
 .skills-dashboard:focus-within {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px var(--shadow-medium);
+  box-shadow: 0 8px 25px var(--shadow-medium, rgba(0,0,0,0.1));
 }
 
 .skills-dashboard h3 {
-  margin-bottom: 20px;
-  color: var(--text-black);
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: var(--text-black, #333);
   font-size: 1.5em;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  padding-bottom: 10px;
 }
 
+/* --- Grid & Icon Styling --- */
 .skills-dashboard .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-  gap: 40px;
+  gap: 25px; 
   margin-top: 20px;
   margin-bottom: 10px;
 }
@@ -275,28 +434,35 @@ h2 {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: var(--bg-primary);
+  background: var(--bg-primary, #fff);
   border-radius: 12px;
   padding: 15px;
   transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
 }
 
 .skill:hover,
 .skill:focus {
   transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 6px 18px var(--shadow-dark);
+  box-shadow: 0 6px 18px var(--shadow-dark, rgba(0,0,0,0.15));
 }
 
 .skill-icon {
   width: 50px;
   height: 50px;
+  transition: transform 0.3s ease;
 }
 
+.skill:hover .skill-icon {
+  transform: scale(1.1);
+}
+
+/* --- Tooltips --- */
 .tooltip {
   position: absolute;
   bottom: -33px;
-  background: #514f4f31;
-  color: #000;
+  background: rgba(60, 60, 60, 0.9);
+  color: #fff;
   font-size: 0.85em;
   padding: 4px 8px;
   border-radius: 6px;
@@ -314,37 +480,44 @@ h2 {
   transform: translateY(0);
 }
 
+/* --- Animations --- */
+.fade-in {
+  animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
 /* Projects Section */
+#projects {
+  padding-left: clamp(16px, 2vw, 32px);
+  padding-right: clamp(16px, 2vw, 32px);
+}
+
 .projects-container {
   position: relative;
   width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .projects-grid {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  /* This enables the scrolling */
-  gap: 35px;
-  padding: 20px 10px;
-  margin: 0 -10px;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  /* Smooth scrolling on mobile */
-}
-
-.projects-grid::-webkit-scrollbar {
-  display: none;
-  /* Hides the scrollbar */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 35px);
+  padding: 20px 0;
+  align-items: stretch;
 }
 
 .project-card {
-  /* Adjusted card width as per your code */
-  flex: 0 0 280px;
   background: var(--bg-primary);
   color: var(--text-dark);
-  padding: 25px;
+  padding: 28px;
   border-radius: 18px;
   border: 1px solid var(--border-color);
   display: flex;
@@ -353,7 +526,6 @@ h2 {
   transform: translateZ(0);
   transition: transform 0.3s, box-shadow 0.3s;
   font-size: 17px;
-
 }
 
 .project-card p {
@@ -368,122 +540,215 @@ h2 {
   padding: 2px;
   padding-top: 0px;
   padding-bottom: 0px;
+}
 
+/* 1. Make the wrapper a flex column that stretches */
+.project-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Forces this container to fill available vertical space */
+  padding: 2px 0 0 0; 
 }
 
 .codelinkdiv {
-  background-color: #2f2205;
-  display: inline-block;
-  padding-left: 15px;
-  padding-right: 15px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  border-radius: 19px;
   display: flex;
-  max-width: max-content;
-
+  justify-content: flex-start; /* Changed from space-between */
+  align-items: center;
+  width: 100%;
+  margin-top: auto; /* Keeps it locked to the bottom */
+  gap: 15px; /* Creates the perfect space between the grouped buttons */
 }
 
+/* 2. The Buttons: Now hold the background color and shape */
 .code-button {
+  background-color: #2f2205; /* Moved from container to here */
   color: white;
   text-decoration: none;
-  position: relative;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 8px 22px; /* Hugs the text nicely */
+  border-radius: 25px; /* Gives the pill shape */
+  display: inline-block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
+.code-button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px); /* Slight lift effect on hover */
+}
 .project-card:hover,
 .project-card:focus-within {
   transform: translateY(-8px) translateZ(0);
   box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
 }
 
-.scroll-btn {
-  position: absolute;
-  top: 50%;
-  z-index: 10;
-  transform: translateY(-50%) translateZ(0);
-  background-color: var(--bg-card);
-  color: var(--text-black);
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px var(--shadow-medium);
-  will-change: transform;
-}
+/* --- Responsive Layout Adjustments --- */
+@media (max-width: 1100px) {
+  /* Tablets: Drop to 2 cards per row so they don't get squished */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-.scroll-btn:hover,
-.scroll-btn:focus {
-  background-color: var(--text-black);
-  color: var(--text-white);
-  transform: translateY(-50%) translateZ(0) scale(1.05);
-}
-
-/* Adjusted arrow positions as per your code */
-#scroll-left-btn {
-  left: -60px;
-}
-
-#scroll-right-btn {
-  right: -60px;
-}
-
-/* --- ADDED: Media Query for the 3-Card Desktop View --- */
-@media (min-width: 1200px) {
   .projects-container {
-    /* Set a fixed width to show exactly 3 cards.
-       Calculation: (3 cards * 330px) + (2 gaps * 35px) = 1060px */
-    max-width: 1100px;
-
-    /* Center the container on the page */
-    margin: 0 auto;
+    padding: 0 24px;
   }
 }
 
-/* Achievements Section */
-.achievements-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 30px;
+@media (max-width: 768px) {
+  /* Mobile: Drop to 1 card per row */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Slightly reduce side padding on mobile for more screen real estate */
+  .projects-container {
+    padding: 0 20px;
+  }
+}
+/* --- Show More Button & Logic --- */
 
-  /* ADDED: Set a maximum height, roughly equivalent to 3 cards */
-  max-height: 650px;
-
-  /* ADDED: Enable vertical scrolling when content overflows the container */
-  overflow-y: auto;
-
-  /* ADDED: Add some padding to create space for the scrollbar */
-  padding: 10px 20px 10px 10px;
+/* 1. Hide extra projects by default */
+.hidden-project {
+  display: none !important; 
 }
 
-.achievement-card {
-  max-width: 800px;
+/* 2. Show them when the grid gets the 'expanded' class */
+.projects-grid.expanded .hidden-project {
+  display: flex !important; /* Uses flex so the card layout stays intact */
+  animation: fadeInTab 0.5s ease-in forwards;
+}
+
+/* 3. Button Wrapper (forces button to span across all 3 grid columns) */
+.button-wrapper {
+  grid-column: 1 / -1; 
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* 4. The Button */
+.show-more-btn {
+  padding: 10px 24px;
+  background-color: transparent; /* Makes it match your tab buttons */
+  color: var(--text-dark, #333);
+  border: 2px solid #2f2205; /* Your dark theme color */
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.show-more-btn:hover {
+  background-color: #2f2205;
+  color: white;
+}
+/* --- Project Tabs Styling --- */
+.project-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  padding: 10px 24px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-dark, #333); /* Ensure text is readable when not active */
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.tab-btn:hover {
+  background: rgba(47, 34, 5, 0.1); /* Subtle hover for inactive buttons */
+}
+
+.tab-btn.active {
+  background: #2f2205; /* Your specific premium dark brown/black */
+  color: white;
+  border-color: #2f2205;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* --- Tab Content Logic --- */
+.tab-content {
+  display: none; /* Hides inactive tabs completely */
+}
+
+.tab-content.active {
+  display: grid; /* Restores your grid layout when active */
+  animation: fadeInTab 0.4s ease-in forwards;
+}
+
+/* Smooth fade in for the grid items when switching tabs */
+@keyframes fadeInTab {
+  from { 
+    opacity: 0; 
+    transform: translateY(15px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+
+/* --- Achievements Section Structure --- */
+#achievements {
   width: 100%;
+  max-width: 1600px; /* Matches the wide layout of your projects section */
+  margin: 0 auto;
+  padding: 40px 40px; /* Safe padding for the edges */
+  box-sizing: border-box;
+}
+
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Forces exactly 2 equal columns */
+  gap: 35px; /* Clean spacing between cards */
+  width: 100%;
+}
+
+/* --- Achievement Cards --- */
+/* 1. Reduce the internal padding of the card */
+.achievement-card {
   background: var(--bg-secondary);
-  padding: 30px;
+  padding: 20px 25px; /* CHANGED: Reduced from 32px. (20px top/bottom, 25px sides) */
   border-radius: 18px;
   border: 1px solid var(--border-color);
   text-align: left;
   transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
 }
 
-.achievements-grid::-webkit-scrollbar {
-  width: 8px;
+/* 2. Tighten the space under the title */
+.achievement-card h3 {
+  font-size: 1.3em; /* Slightly smaller to fit the compact card */
+  margin-bottom: 4px; /* CHANGED: Reduced from 8px */
+  color: var(--text-black);
+  margin-top: 0; /* Ensures no extra space at the top */
 }
 
-.achievements-grid::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
-  border-radius: 10px;
+/* 3. Tighten the space under the date/meta info */
+.achievement-meta {
+  font-size: 0.9em;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 10px; /* CHANGED: Reduced from 15px */
 }
 
-.achievements-grid::-webkit-scrollbar-thumb {
-  background-color: var(--text-black);
-  border-radius: 10px;
+/* 4. Slightly tighten the line height of the description */
+.achievement-desc {
+  font-size: 0.95em;
+  color: var(--text-medium);
+  line-height: 1.5; /* CHANGED: Reduced from 1.6 */
+  margin-bottom: 0; /* Removes any default bottom margin from the paragraph */
 }
 
 .achievement-card:hover,
@@ -497,23 +762,19 @@ h2 {
   margin-bottom: 15px;
 }
 
-.achievement-card h3 {
-  font-size: 1.4em;
-  margin-bottom: 8px;
-  color: var(--text-black);
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+  /* Drops to 1 card per row on tablets and mobile */
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.achievement-meta {
-  font-size: 0.9em;
-  font-weight: 500;
-  color: var(--text-light);
-  margin-bottom: 15px;
-}
-
-.achievement-desc {
-  font-size: 1em;
-  color: var(--text-medium);
-  line-height: 1.6;
+@media (max-width: 768px) {
+  #achievements {
+    padding: 0 20px; /* Slightly less edge padding on phones */
+  }
 }
 
 /* Contact Section */
