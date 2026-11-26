@@ -1,19 +1,48 @@
 /* CSS Variables */
 :root {
   --bg-primary: #fffbea;
-  --bg-secondary: #fff6d9;
-  --bg-card: #fff;
-  --text-dark: #222;
-  --text-medium: #444;
-  --text-light: #555;
+  --bg-secondary: #f6ebcd;
+  --bg-card: #fffdf6;
+  --text-dark: #33281a;
+  --text-medium: #54452f;
+  --text-light: #6e5d43;
   --text-black: #2f2205;
   --text-white: #fff;
-  --shadow-light: rgba(0, 0, 0, 0.05);
-  --shadow-medium: rgba(0, 0, 0, 0.1);
-  --shadow-dark: rgba(0, 0, 0, 0.15);
-  --header-bg: rgba(255, 255, 240, 0.95);
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --accent-contrast: #fff;
+  --ink: #2f2205;
+  --ink-text: #fffbea;
+  --shadow-light: rgba(59, 42, 10, 0.06);
+  --shadow-medium: rgba(59, 42, 10, 0.12);
+  --shadow-dark: rgba(59, 42, 10, 0.18);
+  --header-bg: rgba(255, 251, 234, 0.95);
   --progress-bar: #000;
-  --border-color: #eee;
+  --border-color: #eadfc4;
+}
+
+/* Dark theme: same warm palette, inverted */
+[data-theme="dark"] {
+  --bg-primary: #17120a;
+  --bg-secondary: #211a0f;
+  --bg-card: #271f13;
+  --text-dark: #eadfc8;
+  --text-medium: #cdbfa1;
+  --text-light: #b3a383;
+  --text-black: #fbefd5;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-contrast: #1c150a;
+  --ink: #f3e6c8;
+  --ink-text: #1c150a;
+  --shadow-light: rgba(0, 0, 0, 0.25);
+  --shadow-medium: rgba(0, 0, 0, 0.35);
+  --shadow-dark: rgba(0, 0, 0, 0.45);
+  --header-bg: rgba(23, 18, 10, 0.94);
+  --border-color: #3b3020;
+  color-scheme: dark;
 }
 
 
@@ -40,6 +69,8 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 15px 40px;
+  box-sizing: border-box;
+  gap: 12px;
   z-index: 999;
   box-shadow: 0 2px 8px var(--shadow-medium);
   transition: box-shadow 0.3s ease;
@@ -56,7 +87,7 @@ header:hover {
 }
 
 nav {
-  margin-right: 50px;
+  margin-left: auto;
 }
 
 /* UPDATED: Added transition and positioning for the hover effect */
@@ -65,9 +96,9 @@ nav a {
   /* Required for transform to work */
   margin: 0 10px;
   text-decoration: none;
-  color: #333;
+  color: var(--text-dark);
   font-weight: 500;
-  transition: color 0.3s, transform 0.3s;
+  transition: color 0.3s, background-color 0.3s;
   /* Animate color and transform */
   background-color: transparent;
   border-radius: 15px;
@@ -198,7 +229,7 @@ nav a:focus {
 
 /* The gradient text being typed */
 .typed-text {
-  background: linear-gradient(90deg, #3b2a0a, #9c7331);
+  background: linear-gradient(90deg, var(--text-black), var(--accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 700;
@@ -253,16 +284,17 @@ nav a:focus {
 
 /* Primary Button: Gradient Glow */
 .primary-glow {
-  background: linear-gradient(135deg, #3b2a0a, #6a4f21);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   border: none;
-  box-shadow: 0 8px 20px rgba(59, 42, 10, 0.25);
+  box-shadow: 0 8px 20px rgba(180, 83, 9, 0.25);
 }
 
 .primary-glow:hover {
+  background: var(--accent-hover);
   transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(59, 42, 10, 0.45);
-  color: #fff;
+  box-shadow: 0 12px 25px rgba(180, 83, 9, 0.35);
+  color: var(--accent-contrast);
 }
 
 /* Secondary Button: Clean Outline */
@@ -274,7 +306,7 @@ nav a:focus {
 
 .secondary-outline:hover {
   background: var(--text-black);
-  color: #fff;
+  color: var(--bg-primary);
   transform: translateY(-3px);
 }
 
@@ -320,7 +352,7 @@ h2 {
 }
 
 .education-card {
-  background: var(--bg-primary);
+  background: var(--bg-card);
   padding: 25px 30px;
   border-radius: 15px;
   box-shadow: 0 4px 15px var(--shadow-light);
@@ -430,7 +462,7 @@ h2 {
 .skills-dashboard {
   width: 100%;
   max-width: 850px; 
-  background: var(--bg-secondary, #f8f9fa);
+  background: var(--bg-card);
   border: 1px solid var(--border-color, #e0e0e0);
   border-radius: 15px;
   padding: 30px;
@@ -456,7 +488,7 @@ h2 {
 /* --- Grid & Icon Styling --- */
 .skills-dashboard .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: 25px; 
   margin-top: 20px;
   margin-bottom: 10px;
@@ -467,11 +499,12 @@ h2 {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: var(--bg-primary, #fff);
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-secondary);
   border-radius: 12px;
-  padding: 15px;
+  padding: 15px 8px 10px;
   transition: transform 0.3s, box-shadow 0.3s;
-  cursor: pointer;
 }
 
 .skill:hover,
@@ -490,37 +523,26 @@ h2 {
   transform: scale(1.1);
 }
 
-/* --- Tooltips --- */
-.tooltip {
-  position: absolute;
-  bottom: -33px;
-  background: rgba(60, 60, 60, 0.9);
-  color: #fff;
-  font-size: 0.85em;
-  padding: 4px 8px;
-  border-radius: 6px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  white-space: nowrap;
-  transform: translateY(5px);
-  z-index: 10;
-}
-
-.skill:hover .tooltip,
-.skill:focus .tooltip {
-  opacity: 1;
-  transform: translateY(0);
+/* --- Skill names (always visible, works on touch screens) --- */
+.skill-name {
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-medium);
+  text-align: center;
 }
 
 /* --- Animations --- */
-.fade-in {
-  animation: fadeIn 1s ease-in forwards;
+/* Content is visible by default; only hidden once JS (html.js) is ready to reveal it */
+.js .fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.js .fade-in.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 
@@ -548,7 +570,7 @@ h2 {
 }
 
 .project-card {
-  background: var(--bg-primary);
+  background: var(--bg-card);
   color: var(--text-dark);
   padding: 28px;
   border-radius: 18px;
@@ -563,7 +585,7 @@ h2 {
 
 .project-card p {
   font-size: 16px;
-  text-align: justify;
+  text-align: left;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -594,8 +616,8 @@ h2 {
 
 /* 2. The Buttons: Now hold the background color and shape */
 .code-button {
-  background-color: #2f2205; /* Moved from container to here */
-  color: white;
+  background-color: var(--ink);
+  color: var(--ink-text);
   text-decoration: none;
   font-weight: 500;
   font-size: 15px;
@@ -664,7 +686,7 @@ h2 {
   padding: 10px 24px;
   background-color: transparent; /* Makes it match your tab buttons */
   color: var(--text-dark, #333);
-  border: 2px solid #2f2205; /* Your dark theme color */
+  border: 2px solid var(--text-black);
   border-radius: 25px;
   font-size: 16px;
   font-weight: 600;
@@ -673,8 +695,8 @@ h2 {
 }
 
 .show-more-btn:hover {
-  background-color: #2f2205;
-  color: white;
+  background-color: var(--text-black);
+  color: var(--bg-primary);
 }
 /* --- Project Tabs Styling --- */
 .project-tabs {
@@ -697,14 +719,14 @@ h2 {
 }
 
 .tab-btn:hover {
-  background: rgba(47, 34, 5, 0.1); /* Subtle hover for inactive buttons */
+  background: var(--accent-soft);
 }
 
 .tab-btn.active {
-  background: #2f2205; /* Your specific premium dark brown/black */
-  color: white;
-  border-color: #2f2205;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  box-shadow: 0 4px 10px rgba(180, 83, 9, 0.2);
 }
 
 /* --- Tab Content Logic --- */
@@ -750,7 +772,7 @@ h2 {
 /* --- Achievement Cards --- */
 /* 1. Reduce the internal padding of the card */
 .achievement-card {
-  background: var(--bg-secondary);
+  background: var(--bg-card);
   padding: 32px 35px; /* CHANGED: Reduced from 32px. (20px top/bottom, 25px sides) */
   border-radius: 18px;
   border: 1px solid var(--border-color);
@@ -761,14 +783,14 @@ h2 {
 }
 
 .achievement-card {
-  border: 1px solid rgba(59, 42, 10, 0.1); /* A very light, transparent brown border */
+  border: 1px solid var(--border-color);
 }
 /* --- Internal Card Typography & Spacing --- */
 
 .achievement-card h3 {
   font-size: 1.25rem; /* ~20px. Strong, clear, but not overpowering. */
   font-weight: 600;
-  color: #1a1a1a; /* Very dark grey, softer than pure black */
+  color: var(--text-black);
   margin-top: 0;
   margin-bottom: 6px; /* TIGHT GAP: Links the title directly to the date/role */
   line-height: 1.3;
@@ -777,14 +799,14 @@ h2 {
 .achievement-meta {
   font-size: 0.9rem; /* ~14px. Smaller to establish visual hierarchy. */
   font-weight: 500;
-  color: #666; /* Subdued color so it doesn't compete with the title */
+  color: var(--text-light);
   margin-bottom: 16px; /* WIDER GAP: Creates a clear break before the description starts */
   letter-spacing: 0.3px; /* Adds a tiny bit of premium elegance */
 }
 
 .achievement-desc {
   font-size: 1rem; /* ~16px. Standard, highly readable body size. */
-  color: #4a4a4a; /* Medium-dark grey for optimal reading contrast */
+  color: var(--text-medium);
   line-height: 1.6; /* Excellent breathing room between lines of text */
   margin-bottom: 0; /* Prevents awkward extra space at the very bottom of the card */
 }
@@ -812,7 +834,7 @@ h2 {
 .achievement-card:hover,
 .achievement-card:focus-within {
   transform: translateY(-8px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 25px var(--shadow-medium);
 }
 
 .achievement-icon {
@@ -915,8 +937,8 @@ h2 {
 .contact-form textarea:hover,
 .contact-form textarea:focus {
   outline: none;
-  border-color: var(--text-black);
-  box-shadow: 0 0 8px rgba(47, 34, 5, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .contact-form textarea {
@@ -1014,30 +1036,54 @@ footer {
 
   /* REVISED: Keep header as a row but center items and allow wrapping */
   header {
-    padding: 15px 20px;
-    flex-wrap: wrap;
-    /* Allows nav to drop below logo if needed */
-    justify-content: center;
-    /* Center logo and nav for a cleaner look */
-    gap: 15px;
+    padding: 12px 20px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
   }
 
   nav {
-    margin-right: 0;
-    font-size: smaller;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 8px 16px 16px;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 8px 16px var(--shadow-medium);
   }
 
-  /* REVISED: Reduced top padding as the header is no longer excessively tall */
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    margin: 2px 0;
+    padding: 10px 14px;
+  }
+
+  /* Hero: no full-screen height on phones, so name and buttons show without scrolling */
   .hero {
     flex-direction: column;
     text-align: center;
-    padding-top: 120px;
-    /* Reduced from 150px, provides adequate space */
-    gap: 30px;
+    min-height: auto;
+    padding-top: 96px;
+    padding-bottom: 56px;
+    gap: 20px;
+  }
+
+  .hero-image-wrapper {
+    width: auto;
+    height: auto;
   }
 
   .hero h2 {
     font-size: 2.2em;
+    min-height: 0;
+    margin-top: 0;
   }
 
   .subtitle {
@@ -1089,9 +1135,7 @@ footer {
   }
 
   nav a {
-    margin: 0 8px;
-    /* Slightly increase space for easier tapping */
-    font-size: 0.9em;
+    font-size: 1em;
   }
 
   .hero h2 {
@@ -1109,5 +1153,219 @@ footer {
   .project-card {
     flex-basis: 280px;
     padding: 25px;
+  }
+}
+/* ==========================================================================
+   Design refresh: header controls, nav state, badges, pills, footer, themes
+   ========================================================================== */
+
+/* --- Header controls (theme toggle + mobile menu) --- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-black);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.icon-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Show the sun in dark mode (to switch to light), the moon in light mode */
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* --- Active section in the nav --- */
+nav a.active {
+  color: var(--accent-hover);
+  background-color: var(--accent-soft);
+}
+
+/* --- Section separation --- */
+section.alt-bg {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* --- Project metric badges --- */
+.metric-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.metric-badge {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* --- Tech stack pills --- */
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 20px;
+}
+
+.tech-pills li {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-medium);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* --- Footer --- */
+footer {
+  padding: 36px 20px;
+  background: var(--bg-secondary);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-name {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.1em;
+  color: var(--text-black);
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-links img {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.2s;
+}
+
+.footer-links a:hover img {
+  transform: translateY(-3px);
+}
+
+.footer-meta {
+  margin: 0;
+  color: var(--text-light);
+}
+
+.footer-meta a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* --- Dark theme tweaks for third-party icons --- */
+[data-theme="dark"] .skill {
+  background: #f3e6c8; /* light tiles keep every brand icon readable */
+}
+
+[data-theme="dark"] .skill-name {
+  color: #33281a;
+}
+
+[data-theme="dark"] .contact-icon,
+[data-theme="dark"] .footer-links img {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .profile-pic {
+  border-color: #3b3020;
+}
+
+/* --- Respect reduced-motion preferences --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Layout fixes: padding must not push full-width cards past the screen --- */
+.education-card,
+.skills-dashboard,
+.project-card,
+.achievement-card {
+  box-sizing: border-box;
+}
+
+/* Hero buttons: keep labels on one line, wrap as a pair on narrow screens */
+.cta-btn {
+  white-space: nowrap;
+}
+
+.btn-group {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .btn-group {
+    gap: 12px;
+  }
+
+  .hero .cta-btn {
+    display: inline-block;
+    margin: 0;
+    padding: 12px 22px;
+  }
+}
+
+@media (max-width: 831px) {
+  .menu-toggle {
+    display: inline-flex;
   }
 }

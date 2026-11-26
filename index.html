@@ -13,7 +13,17 @@
   <meta property="og:url" content="https://bhanupanuganti.github.io/Bhanu-Portfolio-Main/">
   
   <title>Bhanu | Portfolio</title>
-  
+
+  <script>
+    // Apply saved/system theme before first paint to avoid a flash
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
@@ -22,7 +32,7 @@
 
   <header>
     <div class="logo">Bhanu</div>
-    <nav>
+    <nav id="site-nav">
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#education">Education</a>
       <a class="nav-link" href="#experience">Experience</a>
@@ -31,6 +41,15 @@
       <a class="nav-link" href="#achievements">Achievements</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </header>
 
  <section class="hero fade-in" id="about">
@@ -107,42 +126,42 @@
         <h3>Languages</h3>
         <div class="skills-grid">
 
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="skill-icon" alt="Python"><span class="tooltip">Python</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" class="skill-icon" alt="R"><span class="tooltip">R</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="skill-icon" alt="SQL"><span class="tooltip">SQL</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="skill-icon" alt="Python"><span class="skill-name">Python</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" class="skill-icon" alt="R"><span class="skill-name">R</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="skill-icon" alt="SQL"><span class="skill-name">SQL</span></div>
         </div>
       </div>
       <div class="skills-dashboard">
         <h3>Libraries & Frameworks</h3>
         <div class="skills-grid">
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" class="skill-icon" alt="NumPy"><span class="tooltip">NumPy</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" class="skill-icon" alt="Pandas"><span class="tooltip">Pandas</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg" class="skill-icon" alt="Matplotlib"><span class="tooltip">Matplotlib</span></div>
-          <div class="skill"><img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" class="skill-icon" alt="Seaborn"><span class="tooltip">Seaborn</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" class="skill-icon" alt="Scikit-Learn"><span class="tooltip">Scikit-Learn</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="skill-icon" alt="TensorFlow"><span class="tooltip">TensorFlow</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="skill-icon" alt="PyTorch"><span class="tooltip">PyTorch</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" class="skill-icon" alt="OpenCV"><span class="tooltip">OpenCV</span></div>
-          <div class="skill"><img src="https://streamlit.io/images/brand/streamlit-mark-color.png" class="skill-icon" alt="Streamlit"><span class="tooltip">Streamlit</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" class="skill-icon" alt="Flask"><span class="tooltip">Flask</span></div>
-          <div class="skill"><img src="https://cdn.simpleicons.org/langchain" class="skill-icon" alt="LangChain"><span class="tooltip">LangChain</span></div>
-          <div class="skill"><img src="https://cdn.simpleicons.org/langgraph" class="skill-icon" alt="LangGraph"><span class="tooltip">LangGraph</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" class="skill-icon" alt="FastAPI"><span class="tooltip">FastAPI</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" class="skill-icon" alt="NumPy"><span class="skill-name">NumPy</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" class="skill-icon" alt="Pandas"><span class="skill-name">Pandas</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg" class="skill-icon" alt="Matplotlib"><span class="skill-name">Matplotlib</span></div>
+          <div class="skill"><img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" class="skill-icon" alt="Seaborn"><span class="skill-name">Seaborn</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" class="skill-icon" alt="Scikit-Learn"><span class="skill-name">Scikit-Learn</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="skill-icon" alt="TensorFlow"><span class="skill-name">TensorFlow</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="skill-icon" alt="PyTorch"><span class="skill-name">PyTorch</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" class="skill-icon" alt="OpenCV"><span class="skill-name">OpenCV</span></div>
+          <div class="skill"><img src="https://streamlit.io/images/brand/streamlit-mark-color.png" class="skill-icon" alt="Streamlit"><span class="skill-name">Streamlit</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" class="skill-icon" alt="Flask"><span class="skill-name">Flask</span></div>
+          <div class="skill"><img src="https://cdn.simpleicons.org/langchain" class="skill-icon" alt="LangChain"><span class="skill-name">LangChain</span></div>
+          <div class="skill"><img src="https://cdn.simpleicons.org/langgraph" class="skill-icon" alt="LangGraph"><span class="skill-name">LangGraph</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" class="skill-icon" alt="FastAPI"><span class="skill-name">FastAPI</span></div>
         </div>
       </div>
       <div class="skills-dashboard">
         <h3>Tools & Deployment</h3>
         <div class="skills-grid">
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="skill-icon" alt="Git"><span class="tooltip">Git</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" class="skill-icon" alt="GitHub"><span class="tooltip">GitHub</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="skill-icon" alt="VS Code"><span class="tooltip">VS Code</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" class="skill-icon" alt="Jupyter Notebook"><span class="tooltip">Jupyter Notebook</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="skill-icon" alt="Docker"><span class="tooltip">Docker</span></div>
-          <div class="skill"><img src="https://cdn.simpleicons.org/huggingface" class="skill-icon" alt="Hugging Face"><span class="tooltip">Hugging Face</span></div>
-          <div class="skill"><img src="https://cdn.simpleicons.org/claude" class="skill-icon" alt="Claude Code"><span class="tooltip">Claude Code</span></div>
-                    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" class="skill-icon" alt="Visual Studio 2022"><span class="tooltip">Visual Studio 2022</span></div>
-          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" class="skill-icon" alt="Unity"><span class="tooltip">Unity</span></div>
-          <div class="skill"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/QGIS_logo_new.svg" class="skill-icon" alt="QGIS"><span class="tooltip">QGIS</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="skill-icon" alt="Git"><span class="skill-name">Git</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" class="skill-icon" alt="GitHub"><span class="skill-name">GitHub</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="skill-icon" alt="VS Code"><span class="skill-name">VS Code</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" class="skill-icon" alt="Jupyter Notebook"><span class="skill-name">Jupyter Notebook</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="skill-icon" alt="Docker"><span class="skill-name">Docker</span></div>
+          <div class="skill"><img src="https://cdn.simpleicons.org/huggingface" class="skill-icon" alt="Hugging Face"><span class="skill-name">Hugging Face</span></div>
+          <div class="skill"><img src="https://cdn.simpleicons.org/claude" class="skill-icon" alt="Claude Code"><span class="skill-name">Claude Code</span></div>
+                    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" class="skill-icon" alt="Visual Studio 2022"><span class="skill-name">Visual Studio 2022</span></div>
+          <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" class="skill-icon" alt="Unity"><span class="skill-name">Unity</span></div>
+          <div class="skill"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/QGIS_logo_new.svg" class="skill-icon" alt="QGIS"><span class="skill-name">QGIS</span></div>
         </div>
       </div>
     </div>
@@ -164,9 +183,10 @@
 
       <div class="project-card fade-in">
         <h3>Indian Rail Travel Assistant</h3>
+        <div class="metric-badges"><span class="metric-badge">100% routing accuracy</span><span class="metric-badge">0.905 Hit@1</span><span class="metric-badge">−61% memory</span></div>
         <div class="project-info">
           <p>Built a LangGraph multi-agent assistant for train search, station lookup, railway policies, and chat, with 100% routing accuracy across 54 queries, live status via the RailRadar API, and Gemini-to-Groq failover. Engineered hybrid RAG (Qdrant, BM25, RRF, Cross-Encoder reranking) reaching 0.905 Hit@1 and 0.937 MRR@5, and cut backend memory by 61% (980 MB → 381 MB) with ONNX Runtime INT8 quantization and SQLite timetable storage.</p>
-          <p><strong>Tech:</strong> Python, LangGraph, LangChain, Qdrant, ONNX Runtime, FastAPI, Docker, Streamlit</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>LangGraph</li><li>LangChain</li><li>Qdrant</li><li>ONNX Runtime</li><li>FastAPI</li><li>Docker</li><li>Streamlit</li></ul>
           
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/AI-Indian-Rail-Travel-Assistant">GitHub</a>
@@ -177,9 +197,10 @@
       
       <div class="project-card fade-in">
         <h3>Hybrid AI Game Recommendation Engine</h3>
+        <div class="metric-badges"><span class="metric-badge">3.5 ms latency</span><span class="metric-badge">8.5× vs random</span><span class="metric-badge">44K+ games</span></div>
         <div class="project-info">
           <p>Built a semantic retrieval engine over 44K+ Steam games using 768-dimensional MPNet embeddings and NumPy dot-product search, at 3.5 ms median CPU latency. Achieved Precision@10 of 0.38 vs. 0.045 for random (8.5× improvement) with 95.6% catalog coverage. Added natural-language vibe search with 13 gameplay filters and Groq LLM explanations, using prompt caching and model fallback to cut API usage by 60%.</p>
-          <p><strong>Tech:</strong> Python, Sentence Transformers, NumPy, Groq, Flask, Docker, Hugging Face Spaces</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>Sentence Transformers</li><li>NumPy</li><li>Groq</li><li>Flask</li><li>Docker</li><li>Hugging Face Spaces</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/game-recommender">GitHub</a>
             <a class="code-button" target="_blank" href="https://huggingface.co/spaces/Bvcxz123/game-recommender">Live Demo</a>
@@ -189,9 +210,10 @@
       
             <div class="project-card fade-in">
         <h3>AutoStream AI Sales Assistant</h3>
+        <div class="metric-badges"><span class="metric-badge">−60% response time</span></div>
         <div class="project-info">
           <p>Built an AI-powered sales assistant using a FAISS-based RAG pipeline and LLM orchestration to automate customer queries and lead qualification. Implemented semantic retrieval over structured data and reduced response time by 60% with session-aware interactions.</p>
-          <p><strong>Tech:</strong> Python, LangGraph, FastAPI, FAISS, Sentence Transformers, LLM APIs</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>FAISS</li><li>Sentence Transformers</li><li>LLM APIs</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/autostream-agent">GitHub</a>
           </div> 
@@ -200,9 +222,10 @@
 
       <div class="project-card fade-in">
         <h3>LiDAR-Based Pedestrian Detection</h3>
+        <div class="metric-badges"><span class="metric-badge">&gt;90% recall</span><span class="metric-badge">0.86 F1</span></div>
         <div class="project-info">
           <p>Developed a 3D pedestrian detection pipeline using LiDAR point cloud data, progressing from classical ML (DBSCAN + XGBoost) to deep learning models (PointPillars, SECOND). Achieved >90% recall and 0.86 F1-score with significant improvements over baseline methods.</p>
-          <p><strong>Tech:</strong> Python, PyTorch, OpenPCDet, XGBoost, Open3D, Scikit-learn</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>PyTorch</li><li>OpenPCDet</li><li>XGBoost</li><li>Open3D</li><li>Scikit-learn</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/LiDAR-based-Pedestrian-Detection">GitHub</a>
           </div> 
@@ -211,9 +234,10 @@
 
       <div class="project-card fade-in">
         <h3>Gaze-Controlled Wheelchair</h3>
+        <div class="metric-badges"><span class="metric-badge">&gt;85% accuracy</span><span class="metric-badge">&lt;100 ms latency</span></div>
         <div class="project-info">
           <p>Built a real-time eye-gaze controlled wheelchair system using deep learning and computer vision, achieving >85% accuracy with <100ms latency for responsive hands-free control. Implemented calibration, blink-based mode switching, and safety interlocks, with real-time command transmission to a Unity simulator via UDP.</p>
-          <p><strong>Tech:</strong> Python, C#, PyTorch, MediaPipe FaceMesh, OpenCV, Unity</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>C#</li><li>PyTorch</li><li>MediaPipe FaceMesh</li><li>OpenCV</li><li>Unity</li></ul>
           <div class="codelinkdiv">
             <span class="code-button status-label">In progress</span>
           </div> 
@@ -222,9 +246,10 @@
 
       <div class="project-card fade-in">
         <h3>Telugu Next Word Prediction & Sentence Correction</h3>
+        <div class="metric-badges"><span class="metric-badge">1M+ sentences</span><span class="metric-badge">Perplexity 2.53</span><span class="metric-badge">~79% accuracy</span></div>
         <div class="project-info">
           <p>Developed a Telugu NLP assistant trained on a 1M+ sentence corpus with a custom preprocessing and tokenization pipeline. Combined trigram N-grams and Hidden Markov Models with Laplace smoothing and backoff (perplexity 2.53), added GRU-based reranking, and built a Seq2Seq LSTM with attention for spelling correction reaching ~79% accuracy with Levenshtein post-processing.</p>
-          <p><strong>Tech:</strong> Python, PyTorch, NLP, HMM, GRU, Seq2Seq LSTM + Attention</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>PyTorch</li><li>NLP</li><li>HMM</li><li>GRU</li><li>Seq2Seq LSTM + Attention</li></ul>
           <div class="codelinkdiv">
             <a class="code-button github-btn" target="_blank" href="https://github.com/BhanuPanuganti/Telugu-Document-Writer-Assistant">GitHub</a>
           </div> 
@@ -235,7 +260,7 @@
         <h3>Autonomous Drone Navigation using Reinforcement Learning</h3>
         <div class="project-info">
           <p>Built a reinforcement learning-based drone delivery system in a dynamic grid environment with moving obstacles, implementing and comparing dynamic programming and model-free methods (Q-learning, SARSA) for policy learning and stable navigation.</p>
-          <p><strong>Tech:</strong> Python, Reinforcement Learning, Q-Learning, SARSA, NumPy</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>Reinforcement Learning</li><li>Q-Learning</li><li>SARSA</li><li>NumPy</li></ul>
           <div class="codelinkdiv">
             <a class="code-button github-btn" target="_blank" href="https://github.com/BhanuPanuganti/Drone-Delivery-Simulation">GitHub</a>
           </div> 
@@ -246,7 +271,7 @@
         <h3>Urban Service Inequality Mapping</h3>
         <div class="project-info">
           <p>Analyzed geospatial data to identify urban service disparities using OSM-based rasterization and machine learning techniques. Built spatial features and models to uncover patterns in infrastructure accessibility across regions.</p>
-          <p><strong>Tech:</strong> QGIS, Python, Scikit-learn</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>QGIS</li><li>Python</li><li>Scikit-learn</li></ul>
           <div class="codelinkdiv">
             <span class="code-button status-label">Code not public</span>
           </div> 
@@ -257,7 +282,7 @@
         <h3>Brain Tumor Classification</h3>
         <div class="project-info">
           <p>Built a hybrid ML pipeline combining CNN-based feature extraction with ensemble classifiers (KNN, SVM, Random Forest) to improve tumor classification accuracy. Designed an end-to-end inference system and deployed it as an interactive Streamlit application.</p>
-          <p><strong>Tech:</strong> Python, TensorFlow, Scikit-learn, Streamlit</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>TensorFlow</li><li>Scikit-learn</li><li>Streamlit</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/Brain-Tumor-Classification">GitHub</a>
             <a class="code-button" target="_blank" href="https://brain-tumor-classification-epxips2eogqygyxrvyemfc.streamlit.app/">Live Demo</a>
@@ -269,7 +294,7 @@
         <h3>Bike Rental Prediction</h3>
         <div class="project-info">
           <p>Developed a regression model using XGBoost to forecast bike rental demand based on temporal and weather features of Seoul. Engineered feature pipelines and deployed the model via a Streamlit web application for real-time predictions.</p>
-          <p><strong>Tech:</strong> Python, XGBoost, Scikit-learn, Streamlit</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>XGBoost</li><li>Scikit-learn</li><li>Streamlit</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/Seoul-Bike-Demand-Prediction">GitHub</a>
           </div> 
@@ -280,7 +305,7 @@
         <h3>Airline Data Analysis</h3>
         <div class="project-info">
           <p>Built a predictive analytics pipeline on real-world airline data to model customer booking behavior and support data-driven lounge capacity planning. Performed exploratory analysis and feature engineering to identify key drivers of demand.</p>
-          <p><strong>Tech:</strong> Python, Pandas, Scikit-learn</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>Pandas</li><li>Scikit-learn</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/British-Airways-virtual-internship">GitHub</a>
           </div>
@@ -291,7 +316,7 @@
         <h3>Campus & Hostel Infrastructure Satisfaction Analysis</h3>
         <div class="project-info">
           <p>Conducted a structured survey-based analysis on campus and hostel infrastructure, working with 29 variables across facility ratings, usage patterns, and satisfaction metrics. Performed data cleaning, feature engineering, and correlation analysis.</p>
-          <p><strong>Tech:</strong> Python, Pandas, NumPy, Matplotlib, Seaborn</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/Campus-Hostel-Infrastructure-Satisfaction-Analysis">GitHub</a>
           </div> 
@@ -307,7 +332,7 @@
         <h3>Dungeon of Dharma</h3>
         <div class="project-info">
           <p>Developed a puzzle-adventure game inspired by Mahabharata’s Chakravyuh strategy. Designed riddles and immersive dungeon gameplay.</p>
-          <p><strong>Tech:</strong> C#, Unity, Visual Studio</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>C#</li><li>Unity</li><li>Visual Studio</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/Dungeon-of-Dharma">Github</a>
           </div>
@@ -318,7 +343,7 @@
         <h3>Bubble Brawl</h3>
         <div class="project-info">
           <p>Developed Bubble Brawl in 48 hours as part of a collaborative team for GGJ25, a 3D two-player action game where players compete using shared keyboard controls.</p>
-          <p><strong>Tech:</strong> C#, Unity</p> 
+          <ul class="tech-pills" aria-label="Tech stack"><li>C#</li><li>Unity</li></ul>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://drive.google.com/drive/folders/1m5YCx1xlCFUu7YhE4phOsJIZUmH-e28w">View File</a>
           </div>
@@ -458,12 +483,24 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
 
-          <button type="submit" class="cta-btn">Send Message</button>
+          <button type="submit" class="cta-btn primary-glow">Send Message</button>
         </form>
       </div>
     </div>
   </section>
-  
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-name">Panuganti Bhanu</p>
+      <div class="footer-links">
+        <a href="https://github.com/BhanuPanuganti" target="_blank" aria-label="GitHub"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/github.svg" alt="GitHub"></a>
+        <a href="https://www.linkedin.com/in/bhanu-panuganti-43a497284/" target="_blank" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/linkedin.svg" alt="LinkedIn"></a>
+        <a href="mailto:bhanupanuganti.12@gmail.com" aria-label="Email"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/gmail.svg" alt="Email"></a>
+      </div>
+      <p class="footer-meta">© <span id="footer-year">2026</span> Panuganti Bhanu · <a href="#about">Back to top ↑</a></p>
+    </div>
+  </footer>
+
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       // --- AJAX Contact Form Logic ---
@@ -629,6 +666,57 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement;
+
+  // --- Dark mode toggle (remembers the choice) ---
+  const themeBtn = document.querySelector(".theme-toggle");
+  themeBtn.addEventListener("click", () => {
+    const dark = root.getAttribute("data-theme") !== "dark";
+    if (dark) root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  });
+
+  // --- Mobile menu ---
+  const nav = document.getElementById("site-nav");
+  const menuBtn = document.querySelector(".menu-toggle");
+  const setMenu = (open) => {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  // --- Highlight the nav link for the section in view ---
+  const links = [...nav.querySelectorAll("a[href^='#']")];
+  const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach(s => navObserver.observe(s));
+
+  // --- Reveal content as it scrolls into view ---
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  document.querySelectorAll(".fade-in").forEach(el => revealObserver.observe(el));
+
+  // --- Footer year ---
+  document.getElementById("footer-year").textContent = new Date().getFullYear();
+});
+</script>
 
 </body>
 </html>
