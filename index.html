@@ -6,11 +6,11 @@
   
   <meta name="description" content="Portfolio of Panuganti Bhanu, an AI & Data Science student and Game Developer.">
   <meta name="author" content="Panuganti Bhanu">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:title" content="Bhanu Panuganti | Portfolio">
   <meta property="og:description" content="AI & Data Science Student | Game Developer | ML Enthusiast">
-  <meta property="og:image" content="bhanu.jpg">
-  <meta property="og:url" content="https://bhanupanuganti.github.io/">
+  <meta property="og:image" content="https://bhanupanuganti.github.io/Bhanu-Portfolio-Main/bhanu.jpeg">
+  <meta property="og:url" content="https://bhanupanuganti.github.io/Bhanu-Portfolio-Main/">
   
   <title>Bhanu | Portfolio</title>
   
@@ -25,6 +25,7 @@
     <nav>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#education">Education</a>
+      <a class="nav-link" href="#experience">Experience</a>
       <a class="nav-link" href="#skills">Skills</a>
       <a class="nav-link" href="#projects">Projects</a>
       <a class="nav-link" href="#achievements">Achievements</a>
@@ -35,7 +36,10 @@
  <section class="hero fade-in" id="about">
     <!-- Floating Image Wrapper -->
 <div class="hero-image-wrapper">
-      <img src="bhanu.jpeg" alt="Bhanu Panuganti" class="profile-pic">
+      <picture>
+        <source srcset="bhanu.webp" type="image/webp">
+        <img src="bhanu.jpeg" alt="Bhanu Panuganti" class="profile-pic" width="300" height="300">
+      </picture>
     </div>
     
     <div class="hero-text">
@@ -45,7 +49,9 @@
         <p class="subtitle">Hi, I'm <span class="highlight">Bhanu Panuganti</span> | AI Engineer & Developer</p>
         
         <p class="summary">
-AI & Data Science student at IIIT Sri City building real-world AI systems, including recommendation engines, LLM-based applications, and computer vision models, with a focus on scalability and deployment.        <!-- Upgraded Button Group -->
+          AI & Data Science student at IIIT Sri City building real-world AI systems, from multi-agent LLM assistants and hybrid RAG pipelines to semantic recommendation engines, with a focus on measurable performance and deployment.
+        </p>
+        <!-- Upgraded Button Group -->
         <div class="btn-group">
           <a href="#projects" class="cta-btn primary-glow">View My Work</a>
           <a id="resumebutton" target="_blank" href="Bhanu_Resume.pdf" class="cta-btn secondary-outline">View Resume</a>
@@ -76,7 +82,25 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
     </div>
   </section>
 
-  <section id="skills" class="fade-in">
+  <section id="experience" class="fade-in">
+    <h2>Experience</h2>
+    <div class="education-container">
+      <div class="education-card">
+        <div class="education-header">
+          <h3>Unity 3D Developer | Project-based</h3>
+          <span class="education-date">Oct 2026</span>
+        </div>
+        <p class="education-institution">AICLab – AI Content Convergence Research Institute, South Korea</p>
+        <ul class="experience-points">
+          <li>Contributed to the development of interactive holographic content modules for the <strong>Lemonview Hologram Box – Hologram Contents 3.0</strong> project using Unity 3D.</li>
+          <li>Implemented and configured 3D model animation workflows, including Animator controllers, rigging configurations, and keyboard-triggered animation controls for robot and human character modules.</li>
+        </ul>
+        <a class="code-button cert-link" target="_blank" href="https://drive.google.com/file/d/1iyDMJt1dm5eDDxWBvv24HXD4lpcczfnM/view?usp=sharing">Certificate</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="alt-bg fade-in">
     <h2>Skills</h2>
     <div class="dashboards-container">
       <div class="skills-dashboard">
@@ -114,6 +138,8 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
           <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="skill-icon" alt="VS Code"><span class="tooltip">VS Code</span></div>
           <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" class="skill-icon" alt="Jupyter Notebook"><span class="tooltip">Jupyter Notebook</span></div>
           <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="skill-icon" alt="Docker"><span class="tooltip">Docker</span></div>
+          <div class="skill"><img src="https://cdn.simpleicons.org/huggingface" class="skill-icon" alt="Hugging Face"><span class="tooltip">Hugging Face</span></div>
+          <div class="skill"><img src="https://cdn.simpleicons.org/claude" class="skill-icon" alt="Claude Code"><span class="tooltip">Claude Code</span></div>
                     <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" class="skill-icon" alt="Visual Studio 2022"><span class="tooltip">Visual Studio 2022</span></div>
           <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" class="skill-icon" alt="Unity"><span class="tooltip">Unity</span></div>
           <div class="skill"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/QGIS_logo_new.svg" class="skill-icon" alt="QGIS"><span class="tooltip">QGIS</span></div>
@@ -124,7 +150,7 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
 
 
   <div class="projects-container">
-  <section id="projects" class="alt-bg fade-in">
+  <section id="projects" class="fade-in">
   <h2>Projects</h2>
   
   <div class="project-tabs">
@@ -139,8 +165,8 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
       <div class="project-card fade-in">
         <h3>Indian Rail Travel Assistant</h3>
         <div class="project-info">
-          <p>Built an AI-powered Indian Rail Travel Assistant using a LangGraph-based multi-agent architecture with intent-aware routing for train searches, station lookups, railway queries, and conversational assistance. Developed a Hybrid RAG pipeline with Qdrant, BM25, RRF, and Cross-Encoder reranking, along with a train recommendation engine and full-stack deployment.</p>          
-          <p><strong>Tech:</strong> Python, LangGraph, LangChain, FastAPI, Qdrant, Docker</p>
+          <p>Built a LangGraph multi-agent assistant for train search, station lookup, railway policies, and chat, with 100% routing accuracy across 54 queries, live status via the RailRadar API, and Gemini-to-Groq failover. Engineered hybrid RAG (Qdrant, BM25, RRF, Cross-Encoder reranking) reaching 0.905 Hit@1 and 0.937 MRR@5, and cut backend memory by 61% (980 MB → 381 MB) with ONNX Runtime INT8 quantization and SQLite timetable storage.</p>
+          <p><strong>Tech:</strong> Python, LangGraph, LangChain, Qdrant, ONNX Runtime, FastAPI, Docker, Streamlit</p>
           
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/AI-Indian-Rail-Travel-Assistant">GitHub</a>
@@ -152,8 +178,8 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
       <div class="project-card fade-in">
         <h3>Hybrid AI Game Recommendation Engine</h3>
         <div class="project-info">
-          <p>Built a production-grade semantic recommendation system over 44K+ games using MPNet embeddings and optimized NumPy-based similarity search, achieving ~5ms query latency without FAISS. Integrated LLM-powered "vibe search" with fallback strategies to ensure robust, cost-efficient responses.</p>
-          <p><strong>Tech:</strong> Python, Sentence Transformers, NumPy, Flask, Docker, Hugging Face, LLM APIs</p>
+          <p>Built a semantic retrieval engine over 44K+ Steam games using 768-dimensional MPNet embeddings and NumPy dot-product search, at 3.5 ms median CPU latency. Achieved Precision@10 of 0.38 vs. 0.045 for random (8.5× improvement) with 95.6% catalog coverage. Added natural-language vibe search with 13 gameplay filters and Groq LLM explanations, using prompt caching and model fallback to cut API usage by 60%.</p>
+          <p><strong>Tech:</strong> Python, Sentence Transformers, NumPy, Groq, Flask, Docker, Hugging Face Spaces</p>
           <div class="codelinkdiv">
             <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/game-recommender">GitHub</a>
             <a class="code-button" target="_blank" href="https://huggingface.co/spaces/Bvcxz123/game-recommender">Live Demo</a>
@@ -189,16 +215,16 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
           <p>Built a real-time eye-gaze controlled wheelchair system using deep learning and computer vision, achieving >85% accuracy with <100ms latency for responsive hands-free control. Implemented calibration, blink-based mode switching, and safety interlocks, with real-time command transmission to a Unity simulator via UDP.</p>
           <p><strong>Tech:</strong> Python, C#, PyTorch, MediaPipe FaceMesh, OpenCV, Unity</p>
           <div class="codelinkdiv">
-            <a class="code-button" target="_blank" href="#">In progress</a>
+            <span class="code-button status-label">In progress</span>
           </div> 
         </div>
       </div>
 
       <div class="project-card fade-in">
-        <h3>Telugu Document Writer Assistant</h3>
+        <h3>Telugu Next Word Prediction & Sentence Correction</h3>
         <div class="project-info">
-          <p>Built a comprehensive NLP system for Telugu text processing, including sentence completion (HMM N-gram + GRU reranker), spell correction (Seq2Seq + Levenshtein hybrid), and grammar checking. Developed a large-scale corpus pipeline with web scraping, cleaning, and tokenization, generating over 1M+ sentences.</p>
-          <p><strong>Tech:</strong> Python, PyTorch, NLP, Seq2Seq, GRU, HMM, Web Scraping</p>
+          <p>Developed a Telugu NLP assistant trained on a 1M+ sentence corpus with a custom preprocessing and tokenization pipeline. Combined trigram N-grams and Hidden Markov Models with Laplace smoothing and backoff (perplexity 2.53), added GRU-based reranking, and built a Seq2Seq LSTM with attention for spelling correction reaching ~79% accuracy with Levenshtein post-processing.</p>
+          <p><strong>Tech:</strong> Python, PyTorch, NLP, HMM, GRU, Seq2Seq LSTM + Attention</p>
           <div class="codelinkdiv">
             <a class="code-button github-btn" target="_blank" href="https://github.com/BhanuPanuganti/Telugu-Document-Writer-Assistant">GitHub</a>
           </div> 
@@ -222,7 +248,7 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
           <p>Analyzed geospatial data to identify urban service disparities using OSM-based rasterization and machine learning techniques. Built spatial features and models to uncover patterns in infrastructure accessibility across regions.</p>
           <p><strong>Tech:</strong> QGIS, Python, Scikit-learn</p>
           <div class="codelinkdiv">
-            <a class="code-button" target="_blank" href="#">Github</a>
+            <span class="code-button status-label">Code not public</span>
           </div> 
         </div>
       </div>
@@ -302,50 +328,57 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
     </div> </div>
 </section>
 
-</div> <div class="projects-grid tab-content" id="other">
-      <div class="project-card fade-in">
-        <h3>Dungeon of Dharma</h3>
-        <div class="project-info">
-          <p>Developed a puzzle-adventure game inspired by Mahabharata’s Chakravyuh strategy. Designed riddles and immersive dungeon gameplay.</p>
-          <p><strong>Tech:</strong> C#, Unity, Visual Studio</p>
-          <div class="codelinkdiv">
-            <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/Dungeon-of-Dharma">Github</a>
-          </div>
-        </div>
-      </div>
-      <div class="project-card fade-in">
-        <h3>Bubble Brawl</h3>
-        <div class="project-info">
-          <p>Developed Bubble Brawl in 48 hours as part of a collaborative team for GGJ25, a 3D two-player action game where players compete using shared keyboard controls.</p>
-          <p><strong>Tech:</strong> C#, Unity</p> <div class="codelinkdiv">
-            <a class="code-button" target="_blank" href="https://drive.google.com/drive/folders/1m5YCx1xlCFUu7YhE4phOsJIZUmH-e28w">View File</a>
-          </div>
-        </div>
-      </div>
-    </div> </div>
-</section>
+</div>
 
-<section id="achievements" class="fade-in">
+<section id="achievements" class="alt-bg fade-in">
   <h2>Achievements & Activities</h2>
   <div class="achievements-grid">
+
+  <div class="achievement-card">
+    <h3>1st Place - BitNBuild '26</h3>
+    <p class="achievement-meta">International Hackathon | Andhra Pradesh Preliminary Round</p>
+    <p class="achievement-desc">
+      Won the Andhra Pradesh preliminary round and qualified for the Grand Finale as part of Team Build N Pray.
+    </p>
+    <a class="code-button cert-link" target="_blank" href="https://drive.google.com/drive/folders/10KzluYCWecN7wD7bTK1FKotzc8YmcFJb?usp=sharing">Certificate</a>
+  </div>
+
+  <div class="achievement-card">
+    <h3>28th Place - Amazon ML Challenge 2026</h3>
+    <p class="achievement-meta">Amazon | 2026</p>
+    <p class="achievement-desc">
+      Ranked 28th nationwide in Amazon's machine learning competition.
+    </p>
+    <a class="code-button cert-link" target="_blank" href="https://drive.google.com/file/d/116iGCB139mlJ0rCFL5Ndi3VxDHWQLMJJ/view?usp=sharing">Certificate</a>
+  </div>
 
   <div class="achievement-card">
     <h3>Amazon ML Summer School 2025</h3>
     <p class="achievement-meta">Amazon | August 2025</p>
     <p class="achievement-desc">
-      Selected among top students nationwide for a competitive program focused on Deep Learning and Generative AI, with hands-on mentorship from Amazon ML scientists.
+      Selected nationwide for an advanced program in machine learning and generative AI, with hands-on mentorship from Amazon ML scientists.
     </p>
+    <a class="code-button cert-link" target="_blank" href="https://drive.google.com/file/d/1N9awXdrgRQK3M7k1AZ2ZiJolQJd9oBX9/view?usp=sharing">Certificate</a>
   </div>
 
   <div class="achievement-card">
     <h3>Core Organizer - Agentica 2.0</h3>
     <p class="achievement-meta">National AI Hackathon | March 2026</p>
     <p class="achievement-desc">
-      Led execution of a 60-hour offline AI hackathon with a ₹2,00,000 prize pool, managing registrations, logistics, and coordination across multiple stakeholders.
+      Helped organize a 60-hour national AI hackathon with a ₹2,00,000 prize pool, managing registrations, logistics, and coordination across multiple stakeholders.
+    </p>
+    <a class="code-button cert-link" target="_blank" href="https://drive.google.com/file/d/1K1cxQwacsQBe0gg_pZQs8uJvEp_OYidU/view?usp=sharing">Certificate</a>
+  </div>
+
+  <div class="achievement-card hidden-achievement">
+    <h3>Club Advisor - IOTA Projects Club</h3>
+    <p class="achievement-meta">IIIT Sri City</p>
+    <p class="achievement-desc">
+      Former Game Development Domain Lead; now mentoring student teams and supporting technical initiatives.
     </p>
   </div>
 
-  <div class="achievement-card">
+  <div class="achievement-card hidden-achievement">
     <h3>Runner-Up - Data Science Challenge</h3>
     <p class="achievement-meta">Wizard of OZ | March 2025</p>
     <p class="achievement-desc">
@@ -353,19 +386,11 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
     </p>
   </div>
 
-  <div class="achievement-card">
+  <div class="achievement-card hidden-achievement">
     <h3>Google Cloud Arcade Program</h3>
     <p class="achievement-meta">Google Cloud | December 2025</p>
     <p class="achievement-desc">
       Reached Novice level by completing hands-on labs in cloud computing, gaining experience with GCP services and deployment workflows.
-    </p>
-  </div>
-
-  <div class="achievement-card hidden-achievement">
-    <h3>Domain Lead - Game Development</h3>
-    <p class="achievement-meta">IOTA Club | August 2025 - May 2026</p>
-    <p class="achievement-desc">
-      Leading the Game Development domain, mentoring junior developers and conducting sessions on Unity and game design fundamentals.
     </p>
   </div>
 
@@ -401,7 +426,7 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
 </section>
 
 
-  <section id="contact" class="alt-bg fade-in">
+  <section id="contact" class="fade-in">
     <h2>Contact Me</h2>
     <div class="contact-container">
       <div class="contact-details">
@@ -441,21 +466,6 @@ AI & Data Science student at IIIT Sri City building real-world AI systems, inclu
   
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // --- Project Scroll Arrows Logic ---
-      const projectsGrid = document.querySelector('.projects-grid');
-      const scrollLeftBtn = document.getElementById('scroll-left-btn');
-      const scrollRightBtn = document.getElementById('scroll-right-btn');
-
-      if (projectsGrid && scrollLeftBtn && scrollRightBtn) {
-        const scrollAmount = 340 + 35;
-        scrollRightBtn.addEventListener('click', () => {
-          projectsGrid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        });
-        scrollLeftBtn.addEventListener('click', () => {
-          projectsGrid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-        });
-      }
-
       // --- AJAX Contact Form Logic ---
       const contactForm = document.querySelector('.contact-form form');
       const successPopup = document.getElementById('success-popup');

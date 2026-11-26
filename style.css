@@ -370,6 +370,39 @@ h2 {
   margin: 0;
 }
 
+/* Experience Section (reuses education card styles) */
+.experience-points {
+  margin: 12px 0 0 0;
+  padding-left: 20px;
+  color: var(--text-medium);
+  line-height: 1.6;
+}
+
+.experience-points li {
+  margin-bottom: 6px;
+}
+
+/* Non-clickable pill for projects without a public link */
+.code-button.status-label {
+  background-color: transparent;
+  color: var(--text-black);
+  border: 1px dashed var(--text-black);
+  opacity: 0.7;
+  cursor: default;
+}
+
+.code-button.status-label:hover {
+  transform: none;
+}
+
+.cert-link {
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: 14px;
+  font-size: 14px;
+  padding: 6px 18px;
+}
+
 /* --- Global Skills Section --- */
 #skills {
   padding: 4rem 2rem;
