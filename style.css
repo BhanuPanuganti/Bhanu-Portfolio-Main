@@ -1369,3 +1369,20 @@ footer {
     display: inline-flex;
   }
 }
+
+/* Mid-size screens: tighten nav so all links fit on one line */
+@media (min-width: 832px) and (max-width: 1150px) {
+  header {
+    padding: 15px 24px;
+  }
+
+  nav {
+    white-space: nowrap;
+  }
+
+  nav a {
+    margin: 0 2px;
+    padding: 3px 9px;
+    font-size: 0.95em;
+  }
+}

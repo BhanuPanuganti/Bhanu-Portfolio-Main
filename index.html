@@ -194,7 +194,7 @@
           </div>
         </div>
       </div>
-      
+
       <div class="project-card fade-in">
         <h3>Hybrid AI Game Recommendation Engine</h3>
         <div class="metric-badges"><span class="metric-badge">3.5 ms latency</span><span class="metric-badge">8.5× vs random</span><span class="metric-badge">44K+ games</span></div>
@@ -207,40 +207,16 @@
           </div> 
         </div>
       </div>
-      
-            <div class="project-card fade-in">
-        <h3>AutoStream AI Sales Assistant</h3>
-        <div class="metric-badges"><span class="metric-badge">−60% response time</span></div>
-        <div class="project-info">
-          <p>Built an AI-powered sales assistant using a FAISS-based RAG pipeline and LLM orchestration to automate customer queries and lead qualification. Implemented semantic retrieval over structured data and reduced response time by 60% with session-aware interactions.</p>
-          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>FAISS</li><li>Sentence Transformers</li><li>LLM APIs</li></ul>
-          <div class="codelinkdiv">
-            <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/autostream-agent">GitHub</a>
-          </div> 
-        </div>
-      </div>
 
       <div class="project-card fade-in">
-        <h3>LiDAR-Based Pedestrian Detection</h3>
-        <div class="metric-badges"><span class="metric-badge">&gt;90% recall</span><span class="metric-badge">0.86 F1</span></div>
+        <h3>Gaze-Controlled Wheelchair Navigation (B.Tech Thesis)</h3>
+        <div class="metric-badges"><span class="metric-badge">98.8% live accuracy</span><span class="metric-badge">23 ms latency</span><span class="metric-badge">28.7 FPS on CPU</span></div>
         <div class="project-info">
-          <p>Developed a 3D pedestrian detection pipeline using LiDAR point cloud data, progressing from classical ML (DBSCAN + XGBoost) to deep learning models (PointPillars, SECOND). Achieved >90% recall and 0.86 F1-score with significant improvements over baseline methods.</p>
-          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>PyTorch</li><li>OpenPCDet</li><li>XGBoost</li><li>Open3D</li><li>Scikit-learn</li></ul>
-          <div class="codelinkdiv">
-            <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/LiDAR-based-Pedestrian-Detection">GitHub</a>
-          </div> 
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <h3>Gaze-Controlled Wheelchair</h3>
-        <div class="metric-badges"><span class="metric-badge">&gt;85% accuracy</span><span class="metric-badge">&lt;100 ms latency</span></div>
-        <div class="project-info">
-          <p>Built a real-time eye-gaze controlled wheelchair system using deep learning and computer vision, achieving >85% accuracy with <100ms latency for responsive hands-free control. Implemented calibration, blink-based mode switching, and safety interlocks, with real-time command transmission to a Unity simulator via UDP.</p>
+          <p>Built a real-time, hands-free wheelchair controller from an ordinary webcam using MediaPipe FaceMesh and OpenCV, classifying LEFT/CENTER/RIGHT gaze and streaming drive commands to a Unity simulator over UDP. Trained a TwoEyeNet CNN on MPIIGaze (91.51% test accuracy) and fused it with an iris-geometry signal using per-user calibration, reaching 98.8% live accuracy (80/81 targets) across 3 users. Completed 6/6 simulator laps by gaze alone, with fail-safes including a 4-blink STOP/DRIVE toggle, eyes-closed and face-loss stops, and a 10 Hz heartbeat watchdog.</p>
           <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>C#</li><li>PyTorch</li><li>MediaPipe FaceMesh</li><li>OpenCV</li><li>Unity</li></ul>
           <div class="codelinkdiv">
-            <span class="code-button status-label">In progress</span>
-          </div> 
+            <a class="code-button" target="_blank" href="https://gitlab.com/BhanuPanuganti/bhanu-btp">GitLab</a>
+          </div>
         </div>
       </div>
 
@@ -252,7 +228,56 @@
           <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>PyTorch</li><li>NLP</li><li>HMM</li><li>GRU</li><li>Seq2Seq LSTM + Attention</li></ul>
           <div class="codelinkdiv">
             <a class="code-button github-btn" target="_blank" href="https://github.com/BhanuPanuganti/Telugu-Document-Writer-Assistant">GitHub</a>
-          </div> 
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <h3>LiDAR-Based 3D Pedestrian Detection</h3>
+        <div class="metric-badges"><span class="metric-badge">68.2 mAP@0.5</span><span class="metric-badge">KITTI</span></div>
+        <div class="project-info">
+          <p>Built a classical 3D detection pipeline on KITTI point clouds with ROI filtering, DBSCAN clustering, geometric/PCA features, and an XGBoost classifier, then benchmarked the deep detectors PointPillars and SECOND with PyTorch and OpenPCDet, reaching up to 68.2 mAP@0.5 with SECOND. Implemented calibration-based coordinate transforms, BEV visualization, and evaluation with BEV IoU and Hungarian matching, and diagnosed domain-shift failures on raw Velodyne recordings.</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>PyTorch</li><li>OpenPCDet</li><li>XGBoost</li><li>Open3D</li><li>Scikit-learn</li></ul>
+          <div class="codelinkdiv">
+            <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/LiDAR-based-Pedestrian-Detection">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <h3>BNB Interviews: AI Technical Interviewer</h3>
+        <div class="metric-badges"><span class="metric-badge">1st Place · BitNBuild '26</span><span class="metric-badge">6 AI agents</span><span class="metric-badge">13 languages</span></div>
+        <div class="project-info">
+          <p>Team project: an AI interviewer for recruiters. A recruiter publishes a job and shares one link, and each candidate gets an interview built from that job and their résumé: a timed DSA round in a Monaco editor judged in a Judge0 sandbox, plus spoken project and fundamentals rounds with Cartesia voice. Six LangGraph agents profile the candidate, write and verify an original problem, run the conversation, review code complexity, and produce a ranked report. Models fail over from Qwen 2.5 72B to Gemini and Groq, and on-device MediaPipe proctoring uploads no video.</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Next.js</li><li>Cartesia</li><li>Judge0</li><li>MediaPipe</li><li>MongoDB</li></ul>
+          <div class="codelinkdiv">
+            <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/Build-N-Pray">GitHub</a>
+            <a class="code-button" target="_blank" href="https://build-n-pray.vercel.app">Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in hidden-project">
+        <h3>PII Detection & Redaction Tool</h3>
+        <div class="metric-badges"><span class="metric-badge">9 PII types</span><span class="metric-badge">DOCX · PDF · scans</span><span class="metric-badge">83% precision</span></div>
+        <div class="project-info">
+          <p>Built a privacy tool that finds and redacts personal data in Word files, PDFs, and scanned images, either blacking it out or swapping in consistent synthetic values with Faker. Combined Microsoft Presidio with custom recognizers for Indian PAN and Aadhaar, checksum validation (Luhn, Verhoeff), context-aware date-of-birth rules, and OCR for scans. Redacts at the Word-run level to keep formatting, and re-scans the output to confirm no original values remain.</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>Presidio</li><li>spaCy</li><li>PyMuPDF</li><li>PaddleOCR</li><li>Faker</li><li>Streamlit</li></ul>
+          <div class="codelinkdiv">
+            <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/PII-Redaction-Tool">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in hidden-project">
+        <h3>AutoStream AI Sales Assistant</h3>
+        <div class="metric-badges"><span class="metric-badge">−60% response time</span></div>
+        <div class="project-info">
+          <p>Built an AI-powered sales assistant using a FAISS-based RAG pipeline and LLM orchestration to automate customer queries and lead qualification. Implemented semantic retrieval over structured data and reduced response time by 60% with session-aware interactions.</p>
+          <ul class="tech-pills" aria-label="Tech stack"><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>FAISS</li><li>Sentence Transformers</li><li>LLM APIs</li></ul>
+          <div class="codelinkdiv">
+            <a class="code-button" target="_blank" href="https://github.com/BhanuPanuganti/autostream-agent">GitHub</a>
+          </div>
         </div>
       </div>
 
@@ -322,6 +347,7 @@
           </div> 
         </div>
       </div>
+
       <div class="button-wrapper">
     <button id="showMoreBtn" class="show-more-btn">Show More</button>
   </div>
